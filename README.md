@@ -32,6 +32,14 @@ e va deciso con il consulente privacy se il tracker rientra in "statistiche" o i
 - `GET /results` è protetta da `ADMIN_PASSWORD` (autenticazione Basic, solo Fase 0).
 - Rapporto: `npm run report` scrive `docs/validazione.md` dal database (fermare prima il server in locale).
 
+## Database Supabase (progetto `visitor-hub`, regione eu-central-1)
+Schema e RLS sono già applicati al progetto (migrazioni `0001` e `0002`, registrate in `schema_migrations`: l'app non le rilancia).
+Per collegare l'app serve `DATABASE_URL` dal pannello Supabase (Project Settings → Database → Connection string).
+Su Vercel conviene la stringa del *transaction pooler*. Non è mai stata provata da qui: se la connessione TLS fallisce,
+fornire il certificato CA di Supabase (`PGSSLROOTCERT`) invece di disattivare la verifica. La password non va mai nel repository.
+Tutte le tabelle hanno RLS senza policy: la chiave pubblica non legge nulla. L'app usa la connessione diretta.
+Su questo progetto sono disponibili `pg_cron` e `pg_net` (non ancora attivate).
+
 ## Limiti noti della Fase 0
 - Rate limit in memoria, per istanza.
 - Una visita nuova creata da due richieste simultanee può duplicarsi (nessun blocco transazionale).
